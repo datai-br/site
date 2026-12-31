@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>datai — Dados no Campo | Agro 5.0 & Tecnologia</title>
+  <meta name="description" content="datai: Automação, sensoriamento remoto, geoprocessamento, análise de dados e inteligência artificial aplicados ao agronegócio e sustentabilidade." />
+
+  <!-- Google Fonts: Inter e Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#052010',
+              900: '#08331a',
+              800: '#0b3d20',
+              700: '#10542c',
+            },
+            emeraldAccent: {
+              500: '#10b981',
+              600: '#059669',
+              teal: '#0d9488',
+            },
+            surface: '#f4f7f5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(8, 51, 26, 0.08)',
+            'card-hover': '0 20px 40px -15px rgba(8, 51, 26, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos auxiliares para animações de scroll (IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transição suave das barras de progresso no painel interativo */
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Efeito de brilho sutil nos cards de solução */
+    .solution-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .solution-card:hover {
+      transform: translateY(-6px);
+      border-color: #10b981;
+    }
+
+    /* Header com blur ao rolar */
+    .header-scrolled {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px -5px rgba(8, 51, 26, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-white text-forest-950 font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-forest-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo datai (SVG fiel à marca enviada) -->
+        <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none" aria-label="datai - Página Inicial">
+          <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Contorno da folha -->
+            <path d="M13 55C14.5 47 16.5 41 19 36C14 27 17 14 29 10C37 7.5 46 8 51 8C51 16 49.5 29 41 39C35 46 27 48.5 21.5 47.5L17.5 56.5H13V55Z" stroke="#08331a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Nervura central -->
+            <path d="M19.5 45L41 19" stroke="#08331a" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Linhas de circuito à esquerda -->
+            <path d="M27.5 35.5L23.5 31.5V23" stroke="#08331a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="23.5" cy="20.5" r="2.2" stroke="#08331a" stroke-width="2" fill="#ffffff"/>
+            <path d="M33.5 28L29.5 24V17.5" stroke="#08331a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="29.5" cy="15" r="2.2" stroke="#08331a" stroke-width="2" fill="#ffffff"/>
+            <!-- Linhas de circuito à direita -->
+            <path d="M29 38H37" stroke="#08331a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="39.5" cy="38" r="2.2" stroke="#08331a" stroke-width="2" fill="#ffffff"/>
+            <path d="M34 31H41" stroke="#08331a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="43.5" cy="31" r="2.2" stroke="#08331a" stroke-width="2" fill="#ffffff"/>
+            <circle cx="43" cy="16.5" r="2.2" stroke="#08331a" stroke-width="2" fill="#ffffff"/>
+          </svg>
+          <span class="font-display font-bold text-3xl tracking-tight text-forest-900 lowercase leading-none">datai</span>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest-900/80">
+          <a href="#inicio" class="hover:text-emeraldAccent-500 transition-colors">Início</a>
+          <a href="#solucoes" class="hover:text-emeraldAccent-500 transition-colors">Soluções</a>
+          <a href="#tecnologias" class="hover:text-emeraldAccent-500 transition-colors">Tecnologias</a>
+          <a href="#projetos" class="hover:text-emeraldAccent-500 transition-colors">Sobre</a>
+          <a href="#contato" class="hover:text-emeraldAccent-500 transition-colors">Contato</a>
+        </nav>
+
+        <!-- Botão CTA Desktop -->
+        <div class="hidden md:flex items-center">
+          <a href="#contato" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-forest-900 text-white text-sm font-semibold hover:bg-forest-800 transition-all shadow-sm hover:shadow-md">
+            Fale Conosco
+          </a>
+        </div>
+
+        <!-- Botão Menu Hambúrguer Mobile -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-forest-900 hover:bg-surface focus:outline-none" aria-label="Abrir menu de navegação" aria-expanded="false">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-forest-900/10 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-surface">Início</a>
+      <a href="#solucoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-surface">Soluções</a>
+      <a href="#tecnologias" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-surface">Tecnologias</a>
+      <a href="#projetos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-surface">Sobre</a>
+      <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest-900 hover:bg-surface">Contato</a>
+      <div class="pt-2">
+        <a href="#contato" class="mobile-link block w-full text-center px-5 py-3 rounded-xl bg-forest-900 text-white font-semibold hover:bg-forest-800 transition-colors">
+          Fale Conosco
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-surface/70 via-white to-white">
+    <!-- Canvas animado de nós de dados (inspirado na folha de circuito) -->
+    <canvas id="network-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emeraldAccent-500/10 border border-emeraldAccent-500/20 text-forest-900 text-xs sm:text-sm font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emeraldAccent-500 animate-pulse"></span>
+          Agro 5.0 &bull; Dados no Campo
+        </div>
+
+        <!-- Título de impacto -->
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-forest-950 leading-[1.12] mb-6">
+          Inteligência de Dados e Tecnologia para o <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-900 via-forest-700 to-emeraldAccent-teal">Futuro do Campo</span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="text-base sm:text-lg lg:text-xl text-forest-900/75 leading-relaxed mb-10 max-w-2xl mx-auto">
+          Unimos <strong>automação</strong>, <strong>sensoriamento remoto</strong>, <strong>geoprocessamento</strong>, <strong>análise de dados</strong> e <strong>inteligência artificial</strong> para transformar operações agrícolas em decisões precisas e sustentáveis.
+        </p>
+
+        <!-- Botões de ação -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <a href="#solucoes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-forest-900 text-white font-semibold hover:bg-forest-800 transition-all shadow-soft hover:shadow-lg">
+            Explorar Soluções
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#contato" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-forest-900 border border-forest-900/15 font-semibold hover:border-emeraldAccent-500 hover:bg-surface transition-all shadow-sm">
+            Solicitar Demonstração
+          </a>
+        </div>
+      </div>
+
+      <!-- Mini Cards de Métricas em Destaque -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto reveal">
+        <div class="bg-white/90 backdrop-blur-sm border border-forest-900/10 rounded-2xl p-5 flex items-center gap-4 shadow-soft">
+          <div class="w-12 h-12 rounded-xl bg-emeraldAccent-500/10 text-forest-900 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emeraldAccent-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-forest-950 text-lg leading-tight">Precisão no Campo</p>
+            <p class="text-xs text-forest-900/65 mt-0.5">Mapeamento em escala centimétrica</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-sm border border-forest-900/10 rounded-2xl p-5 flex items-center gap-4 shadow-soft">
+          <div class="w-12 h-12 rounded-xl bg-emeraldAccent-500/10 text-forest-900 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emeraldAccent-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-forest-950 text-lg leading-tight">Monitoramento 24/7</p>
+            <p class="text-xs text-forest-900/65 mt-0.5">Satélites, drones e sensores IoT</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 backdrop-blur-sm border border-forest-900/10 rounded-2xl p-5 flex items-center gap-4 shadow-soft">
+          <div class="w-12 h-12 rounded-xl bg-emeraldAccent-500/10 text-forest-900 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emeraldAccent-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-forest-950 text-lg leading-tight">Modelos de IA</p>
+            <p class="text-xs text-forest-900/65 mt-0.5">Predição e visão computacional</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SEÇÃO DE SOLUÇÕES (5 PILARES) ==================== -->
+  <section id="solucoes" class="py-20 lg:py-28 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent-600">Nossos 5 Pilares</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest-950 mt-2 mb-4">Soluções integradas de ponta a ponta</h2>
+        <p class="text-forest-900/70 text-base sm:text-lg">Da captura do sinal em campo ao modelo preditivo na nuvem, entregamos tecnologia aplicada para elevar produtividade e sustentabilidade.</p>
+      </div>
+
+      <!-- Grid responsivo dos 5 pilares -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- 1. Automação -->
+        <article class="solution-card bg-white rounded-2xl p-7 border border-forest-900/10 shadow-soft reveal">
+          <div class="w-12 h-12 rounded-xl bg-forest-900 text-emeraldAccent-500 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-forest-950 mb-3">Automação</h3>
+          <p class="text-sm sm:text-base text-forest-900/70 leading-relaxed mb-5">
+            Sistemas autônomos, IoT agrícola, telemetria em tempo real e otimização de processos no campo para reduzir perdas operacionais e custos de insumos.
+          </p>
+          <span class="inline-flex items-center text-xs font-semibold text-emeraldAccent-600 uppercase tracking-wider">IoT &bull; Telemetria &bull; Controle</span>
+        </article>
+
+        <!-- 2. Sensoriamento Remoto -->
+        <article class="solution-card bg-white rounded-2xl p-7 border border-forest-900/10 shadow-soft reveal">
+          <div class="w-12 h-12 rounded-xl bg-forest-900 text-emeraldAccent-500 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-forest-950 mb-3">Sensoriamento Remoto</h3>
+          <p class="text-sm sm:text-base text-forest-900/70 leading-relaxed mb-5">
+            Processamento de imagens de satélite e drones (NDVI, NDRE, balanço de energia) para monitoramento contínuo da saúde vegetal, vigor e estresse hídrico.
+          </p>
+          <span class="inline-flex items-center text-xs font-semibold text-emeraldAccent-600 uppercase tracking-wider">Satélites &bull; Drones &bull; Espectral</span>
+        </article>
+
+        <!-- 3. Geoprocessamento -->
+        <article class="solution-card bg-white rounded-2xl p-7 border border-forest-900/10 shadow-soft reveal">
+          <div class="w-12 h-12 rounded-xl bg-forest-900 text-emeraldAccent-500 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-forest-950 mb-3">Geoprocessamento</h3>
+          <p class="text-sm sm:text-base text-forest-900/70 leading-relaxed mb-5">
+            Mapeamento temático, análise espacial avançada, zoneamento de manejo e recomendações de taxa variável voltadas à agricultura de precisão.
+          </p>
+          <span class="inline-flex items-center text-xs font-semibold text-emeraldAccent-600 uppercase tracking-wider">SIG &bull; Zoneamento &bull; Cartografia</span>
+        </article>
+
+        <!-- 4. Análise de Dados -->
+        <article class="solution-card bg-white rounded-2xl p-7 border border-forest-900/10 shadow-soft reveal md:col-span-1 lg:col-span-1">
+          <div class="w-12 h-12 rounded-xl bg-forest-900 text-emeraldAccent-500 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-forest-950 mb-3">Análise de Dados</h3>
+          <p class="text-sm sm:text-base text-forest-900/70 leading-relaxed mb-5">
+            Dashboards interativos, estatística aplicada e pipelines de dados estruturados para oferecer suporte ágil à tomada de decisão orientada por evidências.
+          </p>
+          <span class="inline-flex items-center text-xs font-semibold text-emeraldAccent-600 uppercase tracking-wider">BI &bull; Estatística &bull; Dashboards</span>
+        </article>
+
+        <!-- 5. Inteligência Artificial -->
+        <article class="solution-card bg-white rounded-2xl p-7 border border-forest-900/10 shadow-soft reveal md:col-span-2 lg:col-span-2 flex flex-col justify-between bg-gradient-to-br from-white to-emeraldAccent-500/5">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-forest-900 text-emeraldAccent-500 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-forest-950 mb-3">Inteligência Artificial</h3>
+            <p class="text-sm sm:text-base text-forest-900/70 leading-relaxed mb-5 max-w-2xl">
+              Modelos de visão computacional, detecção precoce de anomalias, estimativa e predição de produtividade e algoritmos de machine learning treinados para cenários reais do agronegócio e meio ambiente.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-forest-900/5">
+            <span class="inline-flex items-center text-xs font-semibold text-emeraldAccent-600 uppercase tracking-wider">Machine Learning &bull; Visão Computacional &bull; Predição</span>
+            <a href="#contato" class="text-sm font-semibold text-forest-900 hover:text-emeraldAccent-600 inline-flex items-center gap-1 transition-colors">
+              Conversar sobre um projeto
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SEÇÃO INTERATIVA: DA COLETA À DECISÃO ==================== -->
+  <section id="tecnologias" class="py-20 lg:py-28 bg-forest-950 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent-500">Metodologia &amp; Pipeline</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2 mb-4">Da Coleta à Decisão</h2>
+        <p class="text-white/70 text-base sm:text-lg">Clique em cada etapa para explorar como a <strong class="text-white">datai</strong> converte sinais brutos do ambiente em inteligência acionável.</p>
+      </div>
+
+      <!-- Abas das 4 Etapas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 reveal" role="tablist" aria-label="Etapas do fluxo de dados">
+        <button type="button" data-step="0" class="step-tab text-left p-4 rounded-2xl border transition-all duration-300 bg-forest-900 border-emeraldAccent-500 text-white" role="tab" aria-selected="true">
+          <span class="text-xs font-bold text-emeraldAccent-500 block mb-1">ETAPA 01</span>
+          <span class="font-display font-bold text-base sm:text-lg">Coleta</span>
+        </button>
+        <button type="button" data-step="1" class="step-tab text-left p-4 rounded-2xl border transition-all duration-300 bg-forest-900/40 border-white/10 text-white/75 hover:bg-forest-900/70" role="tab" aria-selected="false">
+          <span class="text-xs font-bold text-emeraldAccent-500/80 block mb-1">ETAPA 02</span>
+          <span class="font-display font-bold text-base sm:text-lg">Processamento</span>
+        </button>
+        <button type="button" data-step="2" class="step-tab text-left p-4 rounded-2xl border transition-all duration-300 bg-forest-900/40 border-white/10 text-white/75 hover:bg-forest-900/70" role="tab" aria-selected="false">
+          <span class="text-xs font-bold text-emeraldAccent-500/80 block mb-1">ETAPA 03</span>
+          <span class="font-display font-bold text-base sm:text-lg">Análise &amp; IA</span>
+        </button>
+        <button type="button" data-step="3" class="step-tab text-left p-4 rounded-2xl border transition-all duration-300 bg-forest-900/40 border-white/10 text-white/75 hover:bg-forest-900/70" role="tab" aria-selected="false">
+          <span class="text-xs font-bold text-emeraldAccent-500/80 block mb-1">ETAPA 04</span>
+          <span class="font-display font-bold text-base sm:text-lg">Ação Inteligente</span>
+        </button>
+      </div>
+
+      <!-- Painel de Detalhes + Simulação Visual -->
+      <div class="bg-forest-900/70 border border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldAccent-500/15 text-emeraldAccent-500 text-xs font-semibold" id="step-badge">
+            Sensoriamento &amp; IoT
+          </div>
+          <h3 id="step-title" class="font-display font-bold text-2xl sm:text-3xl text-white">
+            Captura contínua de dados em campo e órbita
+          </h3>
+          <p id="step-desc" class="text-white/75 text-sm sm:text-base leading-relaxed">
+            Integramos constelações de satélites, voos de drones multiespectrais, estações meteorológicas e sensores IoT instalados no solo para registrar umidade, temperatura, vigor vegetativo e telemetria de máquinas.
+          </p>
+          <ul id="step-list" class="space-y-2.5 text-sm text-white/85 pt-2">
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent-500"></span>Imagens Sentinel-2, Landsat e drones RTK</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent-500"></span>Sensores de solo e clima com transmissão LoRaWAN</li>
+            <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent-500"></span>Telemetria automatizada em tempo real</li>
+          </ul>
+        </div>
+
+        <!-- Mini Painel Visual Simulado -->
+        <div class="lg:col-span-6 bg-forest-950/90 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
+            <div>
+              <p class="text-xs text-white/50 uppercase tracking-wider font-semibold">Painel Ilustrativo</p>
+              <p id="panel-metric-title" class="font-display font-bold text-lg text-white">Indicadores de Coleta</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emeraldAccent-500/20 text-emeraldAccent-500 text-xs font-bold">LIVE SIM</span>
+          </div>
+
+          <div class="space-y-5" id="panel-bars">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                <span class="text-white/80" id="bar-label-1">Cobertura Espacial (Talhões)</span>
+                <span class="font-semibold text-emeraldAccent-500" id="bar-val-1">96%</span>
+              </div>
+              <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bar-fill-1" class="bar-fill h-full bg-gradient-to-r from-emeraldAccent-teal to-emeraldAccent-500 rounded-full" style="width: 96%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                <span class="text-white/80" id="bar-label-2">Índice Médio de Vegetação (NDVI)</span>
+                <span class="font-semibold text-emeraldAccent-500" id="bar-val-2">0.78</span>
+              </div>
+              <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bar-fill-2" class="bar-fill h-full bg-gradient-to-r from-emeraldAccent-teal to-emeraldAccent-500 rounded-full" style="width: 78%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                <span class="text-white/80" id="bar-label-3">Disponibilidade de Sensores</span>
+                <span class="font-semibold text-emeraldAccent-500" id="bar-val-3">99%</span>
+              </div>
+              <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="bar-fill-3" class="bar-fill h-full bg-gradient-to-r from-emeraldAccent-teal to-emeraldAccent-500 rounded-full" style="width: 99%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-white/40 mt-6">* Valores meramente ilustrativos para demonstração visual da plataforma.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SEÇÃO SOBRE / DIFERENCIAIS ==================== -->
+  <section id="projetos" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent-600">Sobre a datai</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest-950 mt-2 mb-6 leading-tight">
+            Ciência de dados, engenharia e sustentabilidade unidas no mesmo ecossistema.
+          </h2>
+          <p class="text-forest-900/75 text-base sm:text-lg leading-relaxed mb-5">
+            A <strong class="text-forest-950">datai</strong> nasce com o propósito de levar inteligência real ao campo. Nossa abordagem multidisciplinar conecta especialistas em geotecnologias, engenheiros e cientistas de dados para criar soluções sob medida, confiáveis e escaláveis.
+          </p>
+          <p class="text-forest-900/75 text-base leading-relaxed mb-8">
+            Mais do que entregar mapas ou gráficos, traduzimos dados complexos em recomendações claras que protegem o solo, otimizam o uso da água e aumentam a rentabilidade de forma responsável.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 pt-6 border-t border-forest-900/10">
+            <div>
+              <p class="font-display font-extrabold text-3xl text-forest-900">100%</p>
+              <p class="text-sm text-forest-900/65 mt-1">Decisões orientadas por dados</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-3xl text-forest-900">Agro 5.0</p>
+              <p class="text-sm text-forest-900/65 mt-1">Foco em eficiência e baixo impacto</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+          <div class="p-6 rounded-2xl bg-surface border border-forest-900/5">
+            <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Abordagem Multidisciplinar</h3>
+            <p class="text-sm text-forest-900/70 leading-relaxed">Integração entre agronomia, geoprocessamento, automação e ciência de dados em um único fluxo.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-forest-900/5 sm:translate-y-4">
+            <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Escalabilidade</h3>
+            <p class="text-sm text-forest-900/70 leading-relaxed">Arquiteturas em nuvem prontas para atender desde propriedades piloto até grandes áreas produtivas.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-forest-900/5">
+            <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Sustentabilidade Real</h3>
+            <p class="text-sm text-forest-900/70 leading-relaxed">Redução comprovável do uso de defensivos e água por meio de aplicação localizada e inteligente.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-forest-900/5 sm:translate-y-4">
+            <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Rigor Técnico</h3>
+            <p class="text-sm text-forest-900/70 leading-relaxed">Modelos estatísticos e de IA validados com métricas transparentes e dados de verdade de campo.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SEÇÃO DE CONTATO ==================== -->
+  <section id="contato" class="py-20 lg:py-28 bg-surface border-t border-forest-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-soft border border-forest-900/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 reveal">
+        
+        <!-- Lado esquerdo informativo -->
+        <div class="lg:col-span-5 bg-forest-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent-500">Contato</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-2 mb-4">Vamos levar dados para o seu campo?</h2>
+            <p class="text-white/75 text-sm leading-relaxed mb-8">
+              Conte-nos sobre o seu desafio em automação, sensoriamento, geoprocessamento, análise de dados ou IA. Nossa equipe entrará em contato rapidamente.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm text-white/85">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-emeraldAccent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <span>contato@datai.agr.br</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-emeraldAccent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <span>Fortaleza, Ceará &bull; Brasil</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário -->
+        <div class="lg:col-span-7 p-8 sm:p-10">
+          <form id="contact-form" class="space-y-5" novalidate>
+            <div>
+              <label for="nome" class="block text-sm font-semibold text-forest-950 mb-1.5">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl border border-forest-900/15 bg-surface/40 text-forest-950 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldAccent-500 focus:bg-white transition-all" required />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-semibold text-forest-950 mb-1.5">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="voce@empresa.com" class="w-full px-4 py-3 rounded-xl border border-forest-900/15 bg-surface/40 text-forest-950 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldAccent-500 focus:bg-white transition-all" required />
+            </div>
+
+            <div>
+              <label for="area" class="block text-sm font-semibold text-forest-950 mb-1.5">Área de interesse</label>
+              <select id="area" name="area" class="w-full px-4 py-3 rounded-xl border border-forest-900/15 bg-surface/40 text-forest-950 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldAccent-500 focus:bg-white transition-all" required>
+                <option value="" disabled selected>Selecione uma área...</option>
+                <option value="Automação">Automação</option>
+                <option value="Sensoriamento Remoto">Sensoriamento Remoto</option>
+                <option value="Geoprocessamento">Geoprocessamento</option>
+                <option value="Análise de Dados">Análise de Dados</option>
+                <option value="Inteligência Artificial">Inteligência Artificial</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="mensagem" class="block text-sm font-semibold text-forest-950 mb-1.5">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte brevemente sobre o seu projeto ou necessidade..." class="w-full px-4 py-3 rounded-xl border border-forest-900/15 bg-surface/40 text-forest-950 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldAccent-500 focus:bg-white transition-all resize-none" required></textarea>
+            </div>
+
+            <!-- Feedback de erro ou sucesso -->
+            <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-forest-900 text-white font-semibold hover:bg-forest-800 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+              Enviar Mensagem
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-forest-950 text-white py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+        
+        <!-- Logo versão clara -->
+        <div class="flex flex-col items-center md:items-start gap-2">
+          <a href="#inicio" class="flex items-center gap-2.5">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 55C14.5 47 16.5 41 19 36C14 27 17 14 29 10C37 7.5 46 8 51 8C51 16 49.5 29 41 39C35 46 27 48.5 21.5 47.5L17.5 56.5H13V55Z" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19.5 45L41 19" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M27.5 35.5L23.5 31.5V23" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="23.5" cy="20.5" r="2.2" stroke="#10b981" stroke-width="2" fill="#052010"/>
+              <path d="M33.5 28L29.5 24V17.5" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="29.5" cy="15" r="2.2" stroke="#10b981" stroke-width="2" fill="#052010"/>
+              <path d="M29 38H37" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="39.5" cy="38" r="2.2" stroke="#10b981" stroke-width="2" fill="#052010"/>
+              <path d="M34 31H41" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="43.5" cy="31" r="2.2" stroke="#10b981" stroke-width="2" fill="#052010"/>
+              <circle cx="43" cy="16.5" r="2.2" stroke="#10b981" stroke-width="2" fill="#052010"/>
+            </svg>
+            <span class="font-display font-bold text-2xl tracking-tight text-white lowercase leading-none">datai</span>
+          </a>
+          <p class="text-xs text-emeraldAccent-500 font-medium tracking-wider uppercase">dados no campo</p>
+        </div>
+
+        <!-- Links rápidos -->
+        <nav class="flex flex-wrap justify-center gap-6 text-sm text-white/70">
+          <a href="#inicio" class="hover:text-emeraldAccent-500 transition-colors">Início</a>
+          <a href="#solucoes" class="hover:text-emeraldAccent-500 transition-colors">Soluções</a>
+          <a href="#tecnologias" class="hover:text-emeraldAccent-500 transition-colors">Tecnologias</a>
+          <a href="#projetos" class="hover:text-emeraldAccent-500 transition-colors">Sobre</a>
+          <a href="#contato" class="hover:text-emeraldAccent-500 transition-colors">Contato</a>
+        </nav>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>&copy; 2026 datai. Todos os direitos reservados.</p>
+        <p>Agro 5.0 &bull; Tecnologia &amp; Inteligência de Dados</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Navbar com efeito de scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('header-scrolled');
+      } else {
+        navbar.classList.remove('header-scrolled');
+      }
+    });
+
+    // 2. Menu Mobile (Hambúrguer)
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    mobileBtn.addEventListener('click', toggleMobileMenu);
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // 3. Animação de rede de nós em Canvas (Hero Section)
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+    const nodeCount = 42;
+    const maxDist = 140;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+
+    function initNodes() {
+      nodes = [];
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2.2 + 1.8
+        });
+      }
+    }
+
+    function animateNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Conectar nós próximos
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.22;
+            ctx.strokeStyle = `rgba(8, 51, 26, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Desenhar nós
+      nodes.forEach(n => {
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.45)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(8, 51, 26, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      requestAnimationFrame(animateNetwork);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initNodes();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initNodes();
+      animateNetwork();
+    });
+
+    // 4. Seção Interativa: Abas "Da Coleta à Decisão"
+    const stepData = [
+      {
+        badge: 'Sensoriamento & IoT',
+        title: 'Captura contínua de dados em campo e órbita',
+        desc: 'Integramos constelações de satélites, voos de drones multiespectrais, estações meteorológicas e sensores IoT instalados no solo para registrar umidade, temperatura, vigor vegetativo e telemetria de máquinas.',
+        items: [
+          'Imagens Sentinel-2, Landsat e drones RTK',
+          'Sensores de solo e clima com transmissão LoRaWAN',
+          'Telemetria automatizada em tempo real'
+        ],
+        panelTitle: 'Indicadores de Coleta',
+        bars: [
+          { label: 'Cobertura Espacial (Talhões)', val: '96%', width: '96%' },
+          { label: 'Índice Médio de Vegetação (NDVI)', val: '0.78', width: '78%' },
+          { label: 'Disponibilidade de Sensores', val: '99%', width: '99%' }
+        ]
+      },
+      {
+        badge: 'Geoprocessamento & ETL',
+        title: 'Padronização, limpeza e calibração espacial',
+        desc: 'Os dados brutos passam por correções atmosféricas, filtragem de nuvens, georreferenciamento de alta precisão e integração em bancos de dados espaciais prontos para modelagem.',
+        items: [
+          'Correção radiométrica e mascaramento automático de nuvens',
+          'Cálculo de índices espectrais (NDVI, NDRE, EVI, NDWI)',
+          'Integração de camadas vetoriais e séries temporais'
+        ],
+        panelTitle: 'Qualidade do Processamento',
+        bars: [
+          { label: 'Precisão Geométrica', val: '98%', width: '98%' },
+          { label: 'Imagens Calibradas sem Nuvem', val: '89%', width: '89%' },
+          { label: 'Automação do Pipeline', val: '94%', width: '94%' }
+        ]
+      },
+      {
+        badge: 'Ciência de Dados & IA',
+        title: 'Modelagem preditiva e detecção de anomalias',
+        desc: 'Aplicamos algoritmos de aprendizado de máquina e visão computacional para identificar padrões ocultos, antecipar estresse hídrico ou nutricional e estimar produtividade por zona de manejo.',
+        items: [
+          'Detecção precoce de falhas de plantio e pragas',
+          'Modelos de regressão para estimativa de safra',
+          'Alertas automatizados baseados em limiares estatísticos'
+        ],
+        panelTitle: 'Desempenho dos Modelos de IA',
+        bars: [
+          { label: 'Acurácia de Classificação', val: '93%', width: '93%' },
+          { label: 'Antecipação de Anomalias', val: '85%', width: '85%' },
+          { label: 'Confiabilidade Estatística', val: '91%', width: '91%' }
+        ]
+      },
+      {
+        badge: 'Decisão & Automação',
+        title: 'Recomendações claras e ação inteligente no campo',
+        desc: 'Transformamos análises complexas em mapas de prescrição, painéis intuitivos e comandos para sistemas de aplicação localizada, garantindo eficiência operacional e sustentabilidade.',
+        items: [
+          'Mapas de taxa variável exportáveis para maquinário',
+          'Dashboards executivos responsivos para gestores',
+          'Economia mensurável de água, fertilizantes e tempo'
+        ],
+        panelTitle: 'Impacto Operacional Estimado',
+        bars: [
+          { label: 'Eficiência no Uso de Insumos', val: '88%', width: '88%' },
+          { label: 'Otimização de Recursos Hídricos', val: '82%', width: '82%' },
+          { label: 'Agilidade na Tomada de Decisão', val: '95%', width: '95%' }
+        ]
+      }
+    ];
+
+    const tabs = document.querySelectorAll('.step-tab');
+    const stepBadge = document.getElementById('step-badge');
+    const stepTitle = document.getElementById('step-title');
+    const stepDesc = document.getElementById('step-desc');
+    const stepList = document.getElementById('step-list');
+    const panelTitle = document.getElementById('panel-metric-title');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.step);
+        const data = stepData[idx];
+
+        // Atualizar estilo das abas
+        tabs.forEach(t => {
+          t.classList.remove('bg-forest-900', 'border-emeraldAccent-500', 'text-white');
+          t.classList.add('bg-forest-900/40', 'border-white/10', 'text-white/75');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.remove('bg-forest-900/40', 'border-white/10', 'text-white/75');
+        tab.classList.add('bg-forest-900', 'border-emeraldAccent-500', 'text-white');
+        tab.setAttribute('aria-selected', 'true');
+
+        // Atualizar conteúdo
+        stepBadge.textContent = data.badge;
+        stepTitle.textContent = data.title;
+        stepDesc.textContent = data.desc;
+        stepList.innerHTML = data.items
+          .map(item => `<li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent-500"></span>${item}</li>`)
+          .join('');
+        panelTitle.textContent = data.panelTitle;
+
+        // Atualizar barras animadas
+        data.bars.forEach((b, i) => {
+          document.getElementById(`bar-label-${i + 1}`).textContent = b.label;
+          document.getElementById(`bar-val-${i + 1}`).textContent = b.val;
+          document.getElementById(`bar-fill-${i + 1}`).style.width = b.width;
+        });
+      });
+    });
+
+    // 5. IntersectionObserver para animações suaves ao rolar
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 6. Validação e feedback simulado do formulário de contato
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const area = document.getElementById('area').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!nome || !email || !area || !mensagem) {
+        showFeedback('Por favor, preencha todos os campos antes de enviar.', 'error');
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        showFeedback('Por favor, informe um endereço de e-mail válido.', 'error');
+        return;
+      }
+
+      showFeedback(`Obrigado, ${nome}! Sua mensagem sobre "${area}" foi recebida com sucesso. (Simulação de envio)`, 'success');
+      form.reset();
+    });
+
+    function showFeedback(text, type) {
+      feedback.textContent = text;
+      feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-emerald-50', 'text-forest-900', 'border-emerald-200', 'border');
+      if (type === 'error') {
+        feedback.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+      } else {
+        feedback.classList.add('bg-emerald-50', 'text-forest-900', 'border', 'border-emerald-200');
+      }
+    }
+  </script>
+</body>
+</html>
